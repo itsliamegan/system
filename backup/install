@@ -13,7 +13,7 @@ if [ "$(hostname)" != rhino ]; then
 	exit 0
 fi
 
-RESTIC_VERSION="0.19.1"
+RESTIC_VERSION="0.20.0"
 
 DIRECTORY="$(dirname "$(realpath "$0")")"
 RELEASE="restic_${RESTIC_VERSION}_linux_amd64"
