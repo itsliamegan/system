@@ -51,11 +51,15 @@ These apply in every language. `code.md` covers the code under test.
 ## Test data
 
 - Set tests in the project's shared example domains and reuse their concepts
-  and names across test files. A project can have several domains, but an
+  and values across test files. A project can have several domains, but an
   individual test does not invent a new one.
-- Use explicit, readable names and values in test data, such as
-  `articles/intro`. Generate values only where a test needs them to be
-  unique.
+- Use explicit, readable values in test data, such as `articles/intro`.
+  Generate IDs the way the application does, and generate any other value only
+  where a test needs it to be unique. Refer to a generated value through the
+  variable or object that stores it, never by its value.
+- Name a test's variables for their role in the test, such as `played`,
+  `failing`, or `missingID`, not for the example data they hold, such as
+  `harbors`.
 - Build every object a test uses in the test itself. Do not hide its
   construction behind helpers, or share a prepared dataset across tests or
   files. A shared helper may only set up the environment, such as opening the
@@ -64,12 +68,14 @@ These apply in every language. `code.md` covers the code under test.
 
 ## Dependencies
 
-- Mock only external boundaries or nondeterministic dependencies; do not mock
-  the unit under test merely to assert how it is implemented.
+- Mock only external boundaries. Do not mock the unit under test merely to
+  assert how it is implemented.
 - Prefer a fake that implements the real interface to a mock.
 - Call a working in-memory implementation of an interface a fake, even when it
   has controls for tests such as making a call fail. Call stand-in data a
   fixture.
-- Inject the clock and the random seed. Never sleep to wait for asynchronous
-  work. Log the seed of a randomized test so that a failure reproduces from
-  the log alone.
+- Control the clock, random numbers, and other nondeterministic globals by
+  stubbing them in the test, such as with fake timers, rather than injecting
+  them. Never sleep to wait for asynchronous work. When a test's outcome
+  depends on random values, stub them with a seeded generator and log the seed
+  so that a failure reproduces from the log alone.
