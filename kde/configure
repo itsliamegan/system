@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
-# configure - link Konsole's color scheme and profile, write Dolphin's places,
-#             and write KDE Plasma settings with kwriteconfig6. run before the
-#             first Plasma login.
+# configure - link Konsole's and Kwi's color schemes and Konsole's profile,
+#             write Dolphin's places, and write KDE Plasma settings with
+#             kwriteconfig6. run before the first Plasma login.
 #
 # usage: kde/configure
 
@@ -13,6 +13,8 @@ DIRECTORY="$(dirname "$(realpath "$0")")"
 mkdir -p "$XDG_DATA_HOME/konsole"
 ln -sf "$DIRECTORY/konsole/Chalk.colorscheme" "$XDG_DATA_HOME/konsole/Chalk.colorscheme"
 ln -sf "$DIRECTORY/konsole/Profile.profile" "$XDG_DATA_HOME/konsole/Profile.profile"
+mkdir -p "$HOME/.var/app/org.kde.kwi/data/kwi/color-schemes/user"
+ln -sf "$DIRECTORY/kwi/Canvas.colorscheme" "$HOME/.var/app/org.kde.kwi/data/kwi/color-schemes/user/Canvas.colorscheme"
 cp "$DIRECTORY/plasma-org.kde.plasma.desktop-appletsrc" "$XDG_CONFIG_HOME/plasma-org.kde.plasma.desktop-appletsrc"
 sed "s|@HOME@|$HOME|g" "$DIRECTORY/user-places.xbel" >"$XDG_DATA_HOME/user-places.xbel"
 
@@ -70,3 +72,14 @@ kwriteconfig6 --file dolphinrc --group General --key GlobalViewProps false
 kwriteconfig6 --file dolphinrc --group General --key RememberOpenedTabs false
 kwriteconfig6 --file dolphinrc --group General --key ShowSelectionToggle false
 kwriteconfig6 --file dolphinrc --group MainWindow --key MenuBar Disabled
+
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key ColorScheme user:Canvas.colorscheme
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key UseSystemFont false
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key FontFamily "Roboto Mono"
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key FontPointSize 14
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key UseCustomWindowSize true
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key WindowColumns 160
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Appearance --key WindowRows 42
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Behavior --key ConfirmMultilinePaste false
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Terminal --key TitleFormat "{directory}"
+kwriteconfig6 --file "$HOME/.var/app/org.kde.kwi/config/kwiterminalrc" --group Terminal --key RemoteTitleFormat "{user}@{host}"

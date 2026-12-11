@@ -54,12 +54,14 @@ installer only permits the latter. If the tool is self-updating, like Pi, the
 latest version is installed instead.
 
 Different package sources have different conventions:
+- apt packages are installed using the system `apt`.
 - A third-party Debian repository is configured by a `.sources` file that is
   copied into `/etc/apt/`.
+- A Flatpak app is installed from its publisher's remote into the system
+  installation.
 - A Rust binary is installed with `cargo install --locked` into
   `~/.local/share/cargo/bin`.
 - An npm tool is installed globally into `~/.local`.
-- apt packages are installed using the system `apt`.
 
 Tools installed from release tarballs or source install into versioned prefixes:
 ```

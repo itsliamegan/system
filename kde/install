@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# install - install KDE Plasma, the services it manages, and KDE applications.
+# install - install KDE Plasma, the services it manages, and KDE applications,
+#           including Kwi from KDE's nightly Flatpak repository.
 #
 # usage: kde/install
 
@@ -9,3 +10,6 @@ set -euo pipefail
 DIRECTORY="$(dirname "$(realpath "$0")")"
 
 sudo apt install -y $(xargs <"$DIRECTORY/packages")
+
+flatpak remote-add --if-not-exists kwi-nightly https://cdn.kde.org/flatpak/kwi-nightly/kwi-nightly.flatpakrepo
+flatpak install -y kwi-nightly org.kde.kwi

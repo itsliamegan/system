@@ -6,6 +6,7 @@ ffmpeg
 firmware-iwlwifi
 firmware-linux-nonfree
 firmware-realtek
+flatpak
 imagemagick
 jq
 pandoc
