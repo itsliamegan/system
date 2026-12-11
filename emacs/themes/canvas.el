@@ -179,8 +179,8 @@
        ((t (:foreground ,(c 'doc)))))
      `(eglot-semantic-declaration ((t (:inherit nil))))
      `(eglot-semantic-definition ((t (:inherit nil))))
-     `(eglot-semantic-namespace
-       ((t (:inherit nil :foreground ,(c 'foreground)))))))
+     `(eglot-semantic-defaultLibrary ((t (:inherit nil))))
+     `(eglot-semantic-namespace ((t (:inherit nil))))))
   (with-eval-after-load 'sgml-mode
     (custom-theme-set-variables
      theme
