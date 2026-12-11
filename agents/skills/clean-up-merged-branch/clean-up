@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+# clean-up - switch to main and delete the current branch once origin/main has
+#            its changes, carrying uncommitted changes over to main.
+#
+# usage: clean-up
+
+set -euo pipefail
+
+branch="$(git branch --show-current)"
+if [[ -z $branch ]]; then
+	echo "HEAD is detached." >&2
+	exit 1
+fi
+if [[ $branch == main ]]; then
+	echo "Already on main." >&2
+	exit 1
+fi
+tip="$(git rev-parse HEAD)"
+
+git fetch --prune origin
+
+# A regular or fast-forward merge leaves the branch tip reachable from main. A
+# squash merge leaves one commit on main whose patch matches the branch's whole
+# change.
+if ! git merge-base --is-ancestor "$tip" origin/main; then
+	squashed="$(git commit-tree "$tip^{tree}" -p "$(git merge-base origin/main "$tip")" -m squashed)"
+	if [[ $(git cherry origin/main "$squashed") != -* ]]; then
+		echo "$branch is not merged into origin/main." >&2
+		exit 1
+	fi
+fi
+
+# Moving main forward before switching gives it the branch's files, so the
+# switch carries uncommitted changes over.
+git fetch origin main:main
+git switch main
+git branch -D "$branch"
+
+if remote_tip="$(git rev-parse --verify --quiet "refs/remotes/origin/$branch")"; then
+	if git merge-base --is-ancestor "$remote_tip" "$tip"; then
+		git push origin --delete "$branch"
+	else
+		echo "Kept origin/$branch because it has commits that $branch lacks." >&2
+	fi
+fi
