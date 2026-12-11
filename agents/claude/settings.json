@@ -4,14 +4,17 @@
     "pr": "",
     "sessionUrl": false
   },
-  "model": "opus",
   "permissions": {
     "deny": [
       "Bash(sudo *)"
     ]
   },
+  "model": "opus",
   "worktree": {
     "bgIsolation": "none"
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
   },
   "spinnerTipsEnabled": false,
   "spinnerVerbs": {
