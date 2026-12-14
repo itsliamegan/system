@@ -141,7 +141,5 @@ Conventions are in `~/.agents/conventions/`.
 - Before your first reply, read `writing.md`. It covers chat, plans, notes,
   and text that ships with code.
 - My knowledge base is the Journal, `~/Documents/Journal`. When a conversation
-  concerns a text, a concept, writing, a software project, or one of my running
-  lists, read `~/Documents/Journal/Meta/RULES.md` before reading or writing
-  anything there. The page for `~/Projects/<name>` is the file in
-  `~/Documents/Journal/Software/` with the line `Repo: ~/Projects/<name>`.
+  concerns a text, a concept, writing, or one of my running lists, read
+  `~/Documents/Journal/Meta/RULES.md` before reading or writing anything there.
