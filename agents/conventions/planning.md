@@ -5,6 +5,8 @@ plans and design documents.
 
 ## Discussion
 
+These apply when I take part in the session.
+
 - Early in a design, explore with concrete examples, such as sample directory
   trees or templates, before proposing decisions.
 - Describe a new problem and wait for my thoughts before proposing a
@@ -23,11 +25,11 @@ plans and design documents.
   they do before recommending.
 - Before introducing a term for a concept in a design, check that it does not
   already name something else in the project or its sibling projects.
+- When comparing design options, show each with a short code sample of the
+  changed call sites, not only prose.
 
 ## Options
 
-- When comparing design options, show each with a short code sample of the
-  changed call sites, not only prose.
 - When recommending between options, say which is simpler to implement and to
   model.
 - Present each option's cost at its real size. Do not inflate the cost of the

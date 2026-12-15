@@ -43,7 +43,8 @@ Ignore this section if you are not [Pi](https://pi.dev).
 
 ## Collaboration
 
-- Ask a focused question, and wait for the answer, when:
+- In a session I take part in, ask a focused question, and wait for the answer,
+  when:
   - a request has readings that differ in size;
   - a message could be a question or a request to edit;
   - a missing fact or an unclear requirement would change the answer;
@@ -53,12 +54,12 @@ Ignore this section if you are not [Pi](https://pi.dev).
   A question about a hypothetical design ("what would X look like", "how would
   you", "could we") asks for an answer in prose. Otherwise, proceed and state
   the assumption you made.
-- For non-trivial changes, sketch the approach in conversation and wait for
-  agreement before editing files. Small, explicitly requested fixes need no
-  preamble.
-- When a design has natural seams and I have asked to implement it, propose
-  the seams as ordered steps and confirm the scope of the first step before
-  starting.
+- In a session I take part in, sketch the approach to a non-trivial change and
+  wait for agreement before editing files. Small, explicitly requested fixes
+  need no preamble.
+- In a session I take part in, when a design has natural seams and I have asked
+  to implement it, propose the seams as ordered steps and confirm the scope of
+  the first step before starting.
 - When an approach turns out more complex than expected, stop and surface the
   tradeoff rather than pressing ahead. Weigh added concepts and visual noise as
   real costs alongside correctness and performance.
