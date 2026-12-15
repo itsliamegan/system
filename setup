@@ -6,7 +6,7 @@
 #
 # install - install system packages and tools
 # configure - symlink and write configuration files
-# update - update the version pins in the install scripts to the newest releases
+# update - upgrade packages and tools to their newest releases
 
 set -euo pipefail
 
@@ -18,7 +18,7 @@ usage() {
 	echo ""
 	echo "install - install system packages and tools"
 	echo "configure - symlink and write configuration files"
-	echo "update - update the version pins in the install scripts to the newest releases"
+	echo "update - upgrade packages and tools to their newest releases"
 }
 
 configure() {
@@ -69,21 +69,44 @@ install() {
 }
 
 update() {
+	sudo apt update
+	sudo apt upgrade -y
 	load_environment
 
-	"$PWD/langs/rust/update"
-	"$PWD/langs/python/update"
-	"$PWD/langs/node/update"
-	"$PWD/langs/typst/update"
-	"$PWD/agents/vale/update"
-	"$PWD/shell/update"
-	"$PWD/backup/update"
-	"$PWD/zotero/update"
-	"$PWD/emacs/update"
+	update_domain langs/rust install
+	update_domain langs/python install
+	update_domain langs/node install
+	update_domain langs/typst install
+	update_domain agents/vale install
+	update_domain shell install
+	update_domain backup install
+	update_domain zotero install
+	update_domain emacs install servers
 }
 
-# The domain scripts take their paths from environment.d, which only applies at
-# the next login.
+# Run the domain's update script, then run the domain's install script if its
+# pinned versions changed.
+update_domain() {
+	domain="$1"
+	shift
+
+	declare -A pinned
+	for script in "$@"; do
+		pinned[$script]="$(<"$PWD/$domain/$script")"
+	done
+
+	"$PWD/$domain/update"
+
+	for script in "$@"; do
+		if [ "$(<"$PWD/$domain/$script")" != "${pinned[$script]}" ]; then
+			"$PWD/$domain/$script"
+		fi
+	done
+}
+
+# Load the environment variables that the domain scripts use. This is usually
+# loaded by the shell, but before symlinking the configuration files it won't be
+# loaded.
 load_environment() {
 	mkdir -p "$HOME/.config/environment.d"
 	ln -sf "$PWD/shell/environment.conf" "$HOME/.config/environment.d/environment.conf"

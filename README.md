@@ -9,8 +9,9 @@ setting up and maintaining a system. These files are designed to work on Debian
 The `setup` script is the central entry point for all system configuration.
 `setup install` installs all the necessary packages. `setup configure` links
 configuration files and makes other tool-specific changes. `configure` depends
-on `install` having been run. `setup update` updates the pinned versions in the
-install scripts to their newest releases, which `setup install` then installs.
+on `install` having been run. `setup update` upgrades the APT packages, updates
+the pinned versions in the install scripts to their newest releases, and reruns
+the install scripts whose pins changed.
 
 ## Layout
 
