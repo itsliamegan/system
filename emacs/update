@@ -54,5 +54,14 @@ if [[ ! "$tinymist_version" =~ ^[0-9.]+$ ]]; then
 	exit 1
 fi
 
+mdformat_version="$(curl -fsSL https://pypi.org/pypi/mdformat/json \
+	| jq -r .info.version \
+	| cut -d. -f1-2)"
+if [[ ! "$mdformat_version" =~ ^[0-9.]+$ ]]; then
+	echo "update: no release found for mdformat" >&2
+	exit 1
+fi
+
 sed -i "s/^RASSUMFRASSUM_VERSION=\".*\"\$/RASSUMFRASSUM_VERSION=\"$rassumfrassum_version\"/" servers
 sed -i "s/^TINYMIST_VERSION=\".*\"\$/TINYMIST_VERSION=\"$tinymist_version\"/" servers
+sed -i "s/^MDFORMAT_VERSION=\".*\"\$/MDFORMAT_VERSION=\"$mdformat_version\"/" servers

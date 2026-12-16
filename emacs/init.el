@@ -390,11 +390,20 @@ the front and back of the string."
             ;; Automatically reflow lines.
             (auto-fill-mode +1)
 
+            ;; Format on save.
+            (apheleia-mode +1)
+
             ;; Insert citations from the global bibliography.
             (setq citar-bibliography '("~/Documents/Zotero/Bibliography.json"))
             (setq citar-markdown-prompt-for-extra-arguments nil)
             (define-key markdown-mode-map (kbd "C-c [") 'citar-insert-citation)
             ))
+
+;; Use mdformat as the formatter, wrapping at the fill column.
+(with-eval-after-load 'apheleia
+  (setf (alist-get 'mdformat apheleia-formatters)
+        '("mdformat" "--wrap" (number-to-string fill-column) "-"))
+  (setf (alist-get 'markdown-mode apheleia-mode-alist) 'mdformat))
 
 ;; Highlight code snippets with the appropriate major mode.
 (setq markdown-fontify-code-blocks-natively t)
