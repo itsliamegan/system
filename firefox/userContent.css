@@ -6,3 +6,13 @@
 		--fontStack-monospace: "Roboto Mono", monospace !important;
 	}
 }
+
+@-moz-document domain(youtube.com) {
+	:root,
+	:is(*, #noop) {
+		font-family: Inter, sans-serif !important;
+		--yt-ref-typography-values--font-family: Inter, sans-serif !important;
+		--yt-ref-typography-values--display-font-family: Inter, sans-serif !important;
+		--yt-ref-typography-values--marquee-font-family: Inter, sans-serif !important;
+	}
+}
