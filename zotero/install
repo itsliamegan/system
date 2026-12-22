@@ -7,7 +7,7 @@
 
 set -euo pipefail
 
-STYLES_COMMIT="0d15e1c906f7b022f3c56aa5f2ab0e52c2871c15"
+STYLES_COMMIT="4af9eca6e05ade65bd30137eb8e17f91627885f4"
 
 DIRECTORY="$(dirname "$(realpath "$0")")"
 TARBALL="$HOME/.local/src/zotero.tar.xz"
