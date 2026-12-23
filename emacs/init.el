@@ -377,6 +377,28 @@ the front and back of the string."
           (lambda ()
             (apheleia-mode +1)))
 
+;; -- CSS -- ;;
+
+;; Use TreeSitter.
+(add-to-list 'auto-mode-alist '("\\.css\\'" . css-ts-mode))
+
+;; Use Biome as the formatter.
+(with-eval-after-load 'apheleia
+  (setf (alist-get 'css-ts-mode apheleia-mode-alist) 'biome))
+
+(add-hook 'css-ts-mode-hook
+          (lambda ()
+            ;; Use LSP.
+            (eglot-ensure)
+
+            ;; Indent with four-space tabs.
+            (indent-tabs-mode +1)
+            (setq-local tab-width 4)
+            (setq-local css-indent-offset 4)
+
+            ;; Format on save.
+            (apheleia-mode +1)))
+
 ;; -- Markdown -- ;;
 
 (add-hook 'markdown-mode-hook

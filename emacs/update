@@ -37,6 +37,7 @@ sed -i "s/^EMACS_VERSION=\".*\"\$/EMACS_VERSION=\"$emacs_version\"/" install
 pin SVELTE_LANGUAGE_SERVER_VERSION svelte-language-server
 pin TYPESCRIPT_VERSION typescript
 pin TYPESCRIPT_LANGUAGE_SERVER_VERSION typescript-language-server
+pin VSCODE_LANGSERVERS_EXTRACTED_VERSION vscode-langservers-extracted
 pin YAML_LANGUAGE_SERVER_VERSION yaml-language-server
 
 rassumfrassum_version="$(curl -fsSL https://pypi.org/pypi/rassumfrassum/json \
