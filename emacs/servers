@@ -24,7 +24,7 @@ npm install -g \
 uv tool install --upgrade "rassumfrassum==$RASSUMFRASSUM_VERSION.*"
 uv tool install --upgrade \
 	--with mdformat-gfm \
-	--with mdformat-frontmatter \
+	--with mdformat-front-matters \
 	--with mdformat-wikilink \
 	"mdformat==$MDFORMAT_VERSION.*"
 # tinymist-cli is not published on crates.io, so it installs from a release tag.
