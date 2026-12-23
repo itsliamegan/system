@@ -3,9 +3,9 @@
 These apply when proposing options, a design, or a plan, and when writing
 plans and design documents.
 
-## Discussion
+## Collaboration
 
-These apply when I take part in the session.
+These rules add to the rest of this file in interactive sessions.
 
 - Early in a design, explore with concrete examples, such as sample directory
   trees or templates, before proposing decisions.
@@ -27,6 +27,7 @@ These apply when I take part in the session.
   already name something else in the project or its sibling projects.
 - When comparing design options, show each with a short code sample of the
   changed call sites, not only prose.
+- End a plan or design document with the questions that are still open.
 
 ## Options
 
@@ -57,6 +58,6 @@ These apply when I take part in the session.
 
 - Write plans and design documents clearly and concisely. Begin with a
   high-level overview, continue with the plan or design itself, and conclude
-  with consequences and open questions.
+  with consequences and the choices you made that the request left open.
 - Revise a plan or design document in place when it changes. After editing
   one, reread the changed passages for contrasts with options not taken.

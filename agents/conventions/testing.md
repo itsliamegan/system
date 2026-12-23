@@ -6,7 +6,7 @@ These apply in every language. `code.md` covers the code under test.
 
 - Add or keep a test only when it catches a plausible failure in required
   behavior. Skip a test whose maintenance costs more than the failures it is
-  likely to catch, and say in the conversation which significant behavior
+  likely to catch, and say when you report the work which significant behavior
   you left untested.
 - Test observable behavior and public contracts, not implementation details.
 - Do not extract or expose code so a test can reach it. Test the behavior

@@ -109,6 +109,8 @@ Before writing code, ask:
   Prefer explicit cases over compact shortcuts.
 - Least machinery counts concepts in this codebase, not dependencies avoided.
   Prefer an established library to a hand-written version of the same thing.
+- When an approach turns out more complex than expected, weigh added concepts
+  and visual noise as real costs alongside correctness and performance.
 - Before adding a computed or derived value, check whether changing an
   upstream invariant or boundary condition removes the need for it.
 - Do not extract a helper whose only shared content is a literal. Collapse
@@ -216,8 +218,8 @@ templates. `writing.md` covers how comments and docstrings are written.
 
 - Scale comment density with intricacy: none for code that reads plainly,
   generous for intricate code that has settled.
-- Write code bare while it is still churning. Put explanations of in-flux code
-  in the conversation instead.
+- Write code bare while it is still churning. Explain in-flux code when you
+  report the work instead.
 - Do not cross-reference other functions in comments. Say what this code is
   and let the reader find its callers.
 - Comment the line that can fail or depends on a hidden assumption, not the
@@ -228,8 +230,8 @@ templates. `writing.md` covers how comments and docstrings are written.
   not above the condition.
 - Keep comments on enum variants or cases to one short line saying what the
   case is.
-- Never leave uncertainty or TODOs in code comments. Raise them in the
-  conversation instead.
+- Never leave uncertainty or TODOs in code comments. Raise them when
+  you report the work instead.
 
 ## Files
 
