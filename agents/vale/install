@@ -8,6 +8,8 @@ set -euo pipefail
 
 VALE_VERSION="3.33.1"
 
+DIRECTORY="$(dirname "$(realpath "$0")")"
+
 RELEASE="vale_${VALE_VERSION}_Linux_64-bit"
 CHECKSUMS="vale_${VALE_VERSION}_checksums.txt"
 DOWNLOAD="$HOME/.local/src/$RELEASE.tar.gz"
@@ -27,3 +29,5 @@ tar -xzf "$DOWNLOAD" -C "$PREFIX/bin" vale
 
 ln -sfn "$PREFIX" "$HOME/.local/opt/vale"
 ln -sf "$HOME/.local/opt/vale/bin/vale" "$HOME/.local/bin/vale"
+
+"$PREFIX/bin/vale" --config "$DIRECTORY/vale.ini" sync
