@@ -51,6 +51,9 @@ These rules add to the rest of this file in interactive sessions.
 - Do not plan conservatively unless asked. Make ambitious functional and
   interface changes when they improve the design, and state plainly when you
   are making them. Do not make such changes for their own sake.
+- Treat existing behavior as provisional. When it complicates a change, check
+  whether anything still needs it, and prefer removing it to building around
+  it. Name the behavior you propose to remove and what you checked.
 - Order work serially, one repository and one step at a time. Propose
   parallel tracks or work interleaved across repositories only when asked.
 

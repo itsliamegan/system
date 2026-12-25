@@ -79,6 +79,10 @@ Before writing code, ask:
 
 ### Consistency
 
+- Follow the codebase's names and patterns. When a sibling module already
+  solves a similar problem, give the new code the same shape. Where the
+  codebase's patterns contradict these conventions, follow the codebase in
+  existing modules and these conventions in new ones.
 - When several modules solve the same problem, solve it once in a shared
   place.
 - Give equivalent operations the same name and shape everywhere.
